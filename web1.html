@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soluciones C&amp;S — Inspección, Rehabilitación, Fotogrametría y 3D</title>
+
+  <!-- Tipografía editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F5F1',
+            paperAlt: '#ECEAE3',
+            ink: '#16181D',
+            muted: '#5A606A',
+            copper: '#B4532A',
+            copperDark: '#8E3E1D',
+            line: '#DCD9D0'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <!-- Three.js (r128) + OrbitControls + OBJLoader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/OBJLoader.js"></script>
+
+  <style>
+    body {
+      background-color: #F6F5F1;
+      color: #16181D;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .viewer-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+    .hairline {
+      border-color: #DCD9D0;
+    }
+    .tab-btn[aria-selected="true"] {
+      background-color: #16181D;
+      color: #F6F5F1;
+      border-color: #16181D;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-copper/20 selection:text-ink">
+
+  <!-- Navegación fija -->
+  <header class="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-3 min-w-0">
+        <span class="w-8 h-8 rounded-lg bg-copper text-white flex items-center justify-center font-serif font-semibold text-sm shrink-0">C&amp;S</span>
+        <div class="truncate">
+          <p class="font-serif font-medium text-base leading-tight truncate">Soluciones C&amp;S</p>
+          <p class="text-[11px] text-muted tracking-wide uppercase truncate">Arquitectura · Fotogrametría · IA</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
+        <a href="#quienes-somos" class="hover:text-ink transition">Quiénes somos</a>
+        <a href="#costes" class="hover:text-ink transition">Costes (M1)</a>
+        <a href="#proyecto-fuente" class="hover:text-ink transition">Fuente Laxe F-10A</a>
+        <a href="#proyecto-habitacion" class="hover:text-ink transition">Reforma Habitación</a>
+        <a href="#auditoria" class="hover:text-ink transition">Auditoría</a>
+      </nav>
+
+      <a href="#auditoria" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-ink text-paper hover:bg-copper transition shrink-0">
+        Informes M1–M5
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12 border-b hairline">
+      <div class="grid lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-8 space-y-5">
+          <p class="text-xs uppercase tracking-[0.2em] text-copper font-semibold">Portafolio Técnico · Módulos M1 a M5</p>
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium tracking-tight leading-[1.08]">
+            Inspección patrimonial, rehabilitación y gemelos digitales con criterio.
+          </h1>
+          <p class="text-base sm:text-lg text-muted max-w-2xl leading-relaxed">
+            Despacho de arquitectura e ingeniería formado por <strong>Abel Sanz Duró</strong> y <strong>Pol</strong>. Combinamos levantamiento fotogramétrico, análisis de costes auditable, seguridad de datos y revisión crítica de asistencia por IA.
+          </p>
+        </div>
+        <div class="lg:col-span-4 grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-xl bg-paperAlt border hairline">
+            <p class="text-xs text-muted">Hardware M1</p>
+            <p class="font-serif text-2xl font-semibold mt-1">7.763 €</p>
+            <p class="text-[11px] text-muted mt-0.5">Op. anual: 499 €</p>
+          </div>
+          <div class="p-4 rounded-xl bg-paperAlt border hairline">
+            <p class="text-xs text-muted">Ahorro Fuente M3</p>
+            <p class="font-serif text-2xl font-semibold text-copper mt-1">~78 %</p>
+            <p class="text-[11px] text-muted mt-0.5">262,65 € vs 1.221 €</p>
+          </div>
+          <div class="p-4 rounded-xl bg-paperAlt border hairline">
+            <p class="text-xs text-muted">Estancia M4</p>
+            <p class="font-serif text-2xl font-semibold mt-1">7,56 m²</p>
+            <p class="text-[11px] text-muted mt-0.5">275×275×250 cm</p>
+          </div>
+          <div class="p-4 rounded-xl bg-paperAlt border hairline">
+            <p class="text-xs text-muted">Integridad M5</p>
+            <p class="font-serif text-2xl font-semibold mt-1">SHA-256</p>
+            <p class="text-[11px] text-muted mt-0.5">3-2-1 + NVMe offline</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quiénes somos + Gobernanza y Seguridad (M1, M2, M5) -->
+    <section id="quienes-somos" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-copper font-semibold">M1 · M2 · M5</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-1">Quiénes somos, gobernanza y seguridad</h2>
+        </div>
+        <p class="text-sm text-muted max-w-md">
+          Trazabilidad documental, custodia de capturas fotogramétricas y control financiero con IVA del 21 % y verificación de IBAN.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Equipo -->
+        <div class="p-6 rounded-2xl bg-white/70 border hairline space-y-4">
+          <h3 class="font-serif text-2xl font-medium">Equipo fundador</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            <strong>Abel Sanz Duró</strong> y <strong>Pol</strong> articulan un despacho centrado en inspección técnica, rehabilitación de elementos singulares, fotogrametría de precisión y verificación humana sobre salidas de IA.
+          </p>
+          <ul class="space-y-2.5 text-sm border-t hairline pt-4">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-copper mt-2 shrink-0"></span>
+              <span><strong>Inspección y patologías:</strong> diagnóstico no destructivo y evaluación de vida útil.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-copper mt-2 shrink-0"></span>
+              <span><strong>Fotogrametría (Agisoft Metashape):</strong> mallas con color RGB y control de zonas sin textura.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-copper mt-2 shrink-0"></span>
+              <span><strong>Auditoría de IA:</strong> contraste de mediciones, partidas solapadas y normativa.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Estrategia 3-2-1 y Cifrado -->
+        <div class="p-6 rounded-2xl bg-white/70 border hairline space-y-4">
+          <h3 class="font-serif text-2xl font-medium">Respaldo 3-2-1 y cifrado</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Arquitectura de protección frente a fallo de hardware y <em>ransomware</em> (revisada en M5 con copia desconectada).
+          </p>
+          <ul class="space-y-2 text-sm border-t hairline pt-4">
+            <li><strong>3 copias en 2 soportes:</strong> estación de trabajo, NAS local y Google Drive.</li>
+            <li><strong>Aislamiento NVMe offline:</strong> copia desconectada para mitigar cifrado malicioso en NAS.</li>
+            <li><strong>Cifrado:</strong> BitLocker (equipo), BitLocker To Go (unidades externas) y Cryptomator (nube).</li>
+            <li><strong>Acceso:</strong> contraseñas &gt; 16 caracteres, frase maestra y 2FA.</li>
+          </ul>
+        </div>
+
+        <!-- Gobernanza y Protocolo -->
+        <div class="p-6 rounded-2xl bg-white/70 border hairline space-y-4">
+          <h3 class="font-serif text-2xl font-medium">Gobernanza e incidentes</h3>
+          <p class="text-sm text-muted leading-relaxed">
+            Control de integridad criptográfica y cumplimiento en el registro de costes y proveedores.
+          </p>
+          <ul class="space-y-2 text-sm border-t hairline pt-4">
+            <li><strong>Integridad:</strong> hash <code>SHA-256</code> en entregables de fotogrametría.</li>
+            <li><strong>Finanzas:</strong> registro de costes con <strong>IVA 21 %</strong> y <strong>verificación de IBAN</strong>.</li>
+            <li><strong>Datos abiertos:</strong> clasificación de sensibilidad y licencias explícitas de fuentes.</li>
+            <li><strong>Respuesta a incidentes (7 pasos):</strong> contención, aislamiento, análisis, erradicación, recuperación con hash, notificación y lecciones.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Análisis de costes (M1) -->
+    <section id="costes" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b hairline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-copper font-semibold">Módulo M1 · Estructura de inversión</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-1">Análisis de costes del despacho</h2>
+        </div>
+        <div class="flex flex-wrap gap-3 text-sm">
+          <span class="px-3.5 py-1.5 rounded-full bg-ink text-paper font-medium">Hardware total: 7.763 €</span>
+          <span class="px-3.5 py-1.5 rounded-full bg-paperAlt border hairline font-medium">Licencias / operativa anual: 499 €</span>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-6 p-6 rounded-2xl bg-white/80 border hairline">
+          <h3 class="text-sm font-semibold uppercase tracking-wider text-muted mb-4">Distribución estimada (CAPEX vs OPEX)</h3>
+          <div class="h-72">
+            <canvas id="costesChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 overflow-hidden rounded-2xl bg-white/80 border hairline">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-paperAlt border-b hairline text-xs uppercase text-muted">
+              <tr>
+                <th class="py-3.5 px-4">Concepto</th>
+                <th class="py-3.5 px-4">Tipo</th>
+                <th class="py-3.5 px-4 text-right">Importe</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y hairline">
+              <tr>
+                <td class="py-3 px-4 font-medium">Estación de trabajo fotogrametría / IA</td>
+                <td class="py-3 px-4 text-muted">Hardware (CAPEX)</td>
+                <td class="py-3 px-4 text-right tabular-nums">3.850 €</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">NAS local + unidades NVMe (incl. copia offline)</td>
+                <td class="py-3 px-4 text-muted">Hardware (CAPEX)</td>
+                <td class="py-3 px-4 text-right tabular-nums">1.980 €</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">Equipo de captura, calibración y accesorios</td>
+                <td class="py-3 px-4 text-muted">Hardware (CAPEX)</td>
+                <td class="py-3 px-4 text-right tabular-nums">1.933 €</td>
+              </tr>
+              <tr class="bg-paper/60 font-semibold">
+                <td class="py-3 px-4">Total Hardware (M1)</td>
+                <td class="py-3 px-4 text-copper">CAPEX</td>
+                <td class="py-3 px-4 text-right tabular-nums">7.763 €</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-medium">Licencias software, nube cifrada y mantenimiento</td>
+                <td class="py-3 px-4 text-muted">Operativa anual</td>
+                <td class="py-3 px-4 text-right tabular-nums">499 € / año</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="p-4 text-xs text-muted border-t hairline bg-paper/50">
+            Nota: los totales consolidados del informe M1 fijan el hardware en <strong>7.763 €</strong> y la operativa anual en <strong>499 €</strong>; el desglose por partida ilustra su reparto funcional para revisión presupuestaria.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyecto 1: Fuente Laxe F-10A (M3) + Visor 3D #1 -->
+    <section id="proyecto-fuente" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b hairline">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-copper font-semibold">Proyecto 1 · Módulo M3</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-1">Rehabilitación de Fuente Laxe F-10A</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Evaluación de hierro fundido, pilón y caño mediante fotogrametría (<code>ModelFuente.obj</code> / <code>ModelFuente.mtl</code> / <code>Solid</code>, con tramos en <code>0.000000</code> por sombra o recorte).
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-white/80 border hairline">
+              <p class="text-xs text-muted">Rehabilitación (tabla)</p>
+              <p class="font-serif text-2xl font-semibold text-copper mt-1">262,65 €</p>
+              <p class="text-[11px] text-muted">Texto: ~265 €</p>
+            </div>
+            <div class="p-4 rounded-xl bg-white/80 border hairline">
+              <p class="text-xs text-muted">Sustitución (tabla)</p>
+              <p class="font-serif text-2xl font-semibold mt-1">1.221,00 €</p>
+              <p class="text-[11px] text-muted">Texto: ~1.220 € (~78 % ahorro)</p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/80 border hairline space-y-3">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-muted">4 fases técnicas</h3>
+            <ol class="space-y-2.5 text-sm">
+              <li><strong>1. Diagnóstico:</strong> inspección visual, nube de puntos y detección de zonas sin textura.</li>
+              <li><strong>2. Hidráulica:</strong> revisión de acometida, caño, juntas y estanqueidad del pilón.</li>
+              <li><strong>3. Tratamiento de hierro fundido:</strong> limpieza mecánica, inhibidor y acabado protector.</li>
+              <li><strong>4. Comprobación:</strong> prueba de caudal, drenaje y acta de entrega.</li>
+            </ol>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-white/80 border hairline">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-muted mb-3">Comparativa económica</h3>
+            <div class="h-48">
+              <canvas id="fuenteChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visor 3D #1 -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="rounded-2xl overflow-hidden border hairline bg-[#1E2126] text-paper shadow-sm">
+            <div class="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-copper font-semibold">Visor 3D #1 · Three.js</p>
+                <p id="fuenteStatus" class="text-xs text-white/75">Reconstrucción procedural Laxe F-10A (con zonas RGB 0.000000 simuladas)</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5" id="fuenteModeButtons">
+                <button data-mode="solid" class="px-2.5 py-1 rounded text-xs bg-copper text-white font-medium">Sólido</button>
+                <button data-mode="wireframe" class="px-2.5 py-1 rounded text-xs bg-white/10 text-white hover:bg-white/20">Malla</button>
+                <button data-mode="points" class="px-2.5 py-1 rounded text-xs bg-white/10 text-white hover:bg-white/20">Puntos</button>
+                <button id="fuenteAutoRotate" class="px-2.5 py-1 rounded text-xs bg-white/10 text-white hover:bg-white/20">Auto-rotar: ON</button>
+                <button id="fuenteResetCam" class="px-2.5 py-1 rounded text-xs bg-white/10 text-white hover:bg-white/20">Reset</button>
+              </div>
+            </div>
+
+            <div class="relative h-[430px] sm:h-[490px]">
+              <canvas id="fuenteCanvas" class="viewer-canvas"></canvas>
+            </div>
+
+            <div class="px-4 py-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs bg-black/25">
+              <label class="flex items-center gap-2 cursor-pointer text-white/85 hover:text-white">
+                <span class="px-2.5 py-1 rounded bg-white/10 border border-white/15 font-medium">Cargar .OBJ / .PLY</span>
+                <input id="fuenteFileInput" type="file" accept=".obj,.ply" class="hidden" />
+                <span class="text-white/60 truncate max-w-[220px]">Arrastra o selecciona tu ModelFuente.obj</span>
+              </label>
+              <span class="text-white/60">Arrastra para orbitar · Rueda para zoom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proyecto 2: Reforma de Habitación (M4) + Visor 3D #2 -->
+    <section id="proyecto-habitacion" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-b hairline">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-copper font-semibold">Proyecto 2 · Módulo M4</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-1">Reforma de Habitación</h2>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Dimensiones base: <strong>275 × 275 × 250 cm</strong> (superficie útil <strong>7,56 m²</strong>). Selector de propuestas con visualización de capas constructivas.
+            </p>
+          </div>
+
+          <!-- Selector de propuestas -->
+          <div class="grid grid-cols-3 gap-2" role="tablist" aria-label="Propuestas de reforma">
+            <button role="tab" aria-selected="true" data-prop="economica" class="tab-btn px-3 py-2.5 rounded-xl border hairline text-xs font-medium transition">
+              Económica
+            </button>
+            <button role="tab" aria-selected="false" data-prop="acustica" class="tab-btn px-3 py-2.5 rounded-xl border hairline text-xs font-medium bg-white/70 text-ink transition">
+              Estándar / Acústica
+            </button>
+            <button role="tab" aria-selected="false" data-prop="integral" class="tab-btn px-3 py-2.5 rounded-xl border hairline text-xs font-medium bg-white/70 text-ink transition">
+              Integral
+            </button>
+          </div>
+
+          <div id="propDetails" class="p-5 rounded-2xl bg-white/80 border hairline space-y-3">
+            <!-- Rellenado por JS -->
+          </div>
+
+          <div class="p-5 rounded-2xl bg-paperAlt border hairline space-y-2.5 text-sm">
+            <h3 class="text-xs uppercase tracking-wider font-semibold text-copper">Análisis crítico de limitaciones de IA</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-muted">
+              <li>• Ausencia de cantidades ligadas al cálculo geométrico verificable.</li>
+              <li>• Solapamientos de partidas (demolición, trasdosado y acabados).</li>
+              <li>• Omisión o ambigüedad del IVA y costes indirectos.</li>
+              <li>• Pérdida de espacio útil y altura libre no descontada en el diseño.</li>
+            </ul>
+            <p class="text-xs text-ink/80 pt-2 border-t hairline">
+              <strong>Revisión de unidades M4:</strong> el volcado contiene la errata <code>75,625 cm² = 7,5625 m²</code>; la superficie real de 2,75 × 2,75 m es <strong>7,56 m²</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visor 3D #2 -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl overflow-hidden border hairline bg-[#1E2126] text-paper shadow-sm">
+            <div class="px-4 py-3 border-b border-white/10 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-copper font-semibold">Visor 3D #2 · Three.js</p>
+                <p id="roomStatus" class="text-xs text-white/75">Propuesta Económica · Altura libre estimada: 246 cm</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button id="roomToggleLayers" class="px-2.5 py-1 rounded text-xs bg-copper text-white font-medium">Capas: ON</button>
+                <button id="roomAutoRotate" class="px-2.5 py-1 rounded text-xs bg-white/10 text-white hover:bg-white/20">Auto-rotar: ON</button>
+                <button id="roomResetCam" class="px-2.5 py-1 rounded text-xs bg-white/10 text-white hover:bg-white/20">Reset</button>
+              </div>
+            </div>
+
+            <div class="relative h-[430px] sm:h-[490px]">
+              <canvas id="roomCanvas" class="viewer-canvas"></canvas>
+            </div>
+
+            <div class="px-4 py-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs bg-black/25 text-white/75">
+              <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#B4532A] inline-block"></i>Aislamiento</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#E5E2D9] inline-block"></i>Trasdosado / Techo</span>
+                <span class="flex items-center gap-1.5"><i class="w-2.5 h-2.5 rounded-sm bg-[#8C6D53] inline-block"></i>Mobiliario</span>
+              </div>
+              <span>Arrastra para orbitar · Rueda para zoom</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calidad y auditoría documental -->
+    <section id="auditoria" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="mb-8">
+        <p class="text-xs uppercase tracking-[0.18em] text-copper font-semibold">Control de calidad</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-medium mt-1">Auditoría documental (M1–M5)</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <article class="p-6 rounded-2xl bg-white/80 border hairline">
+          <p class="text-xs font-semibold uppercase text-copper">Módulo M3 · Redondeos</p>
+          <h3 class="font-serif text-xl font-medium mt-1">Texto vs. tabla de costes</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            El resumen indica ~265 € frente a 1.220 € (~78 % de ahorro), mientras que la tabla suma <strong>262,65 €</strong> y <strong>1.221,00 €</strong>. Se recomienda unificar ambos cuadros antes de emisión final.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-2xl bg-white/80 border hairline">
+          <p class="text-xs font-semibold uppercase text-copper">Módulo M4 · Unidades</p>
+          <h3 class="font-serif text-xl font-medium mt-1">Errata de escala en volcado</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            Aparece la equivalencia incorrecta <code>75,625 cm² = 7,5625 m²</code>. La geometría de 2,75 × 2,75 m corresponde a <strong>7,56 m²</strong>.
+          </p>
+        </article>
+
+        <article class="p-6 rounded-2xl bg-white/80 border hairline">
+          <p class="text-xs font-semibold uppercase text-copper">M1–M5 · Idioma</p>
+          <h3 class="font-serif text-xl font-medium mt-1">Coexistencia español / catalán</h3>
+          <p class="text-sm text-muted mt-2 leading-relaxed">
+            M1, M3 y M4 están redactados en español (con fragmentos en catalán en M4), mientras que M2 y M5 son mayoritariamente en catalán.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t hairline py-8 px-4 sm:px-6 lg:px-8 text-xs text-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>Soluciones C&amp;S · Abel Sanz Duró y Pol · Portafolio técnico con visores Three.js y Chart.js</p>
+      <p>Sin alertas bloqueantes · Carga local de .OBJ / .PLY</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ==========================================
+      // 1. Gráficos Chart.js
+      // ==========================================
+      const costesCtx = document.getElementById('costesChart');
+      if (costesCtx && window.Chart) {
+        new Chart(costesCtx, {
+          type: 'bar',
+          data: {
+            labels: ['Estación IA/Foto', 'NAS + NVMe', 'Captura/Calib.', 'Op. anual (M1)'],
+            datasets: [{
+              label: 'Importe (€)',
+              data: [3850, 1980, 1933, 499],
+              backgroundColor: ['#16181D', '#B4532A', '#5A606A', '#8E3E1D'],
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: { beginAtZero: true, grid: { color: '#E8E5DC' } },
+              x: { grid: { display: false } }
+            }
+          }
+        });
+      }
+
+      const fuenteCtx = document.getElementById('fuenteChart');
+      if (fuenteCtx && window.Chart) {
+        new Chart(fuenteCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['Rehabilitación (262,65 €)', 'Diferencia ahorro (~958,35 €)'],
+            datasets: [{
+              data: [262.65, 958.35],
+              backgroundColor: ['#B4532A', '#DCD9D0'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+            }
+          }
+        });
+      }
+
+      // ==========================================
+      // 2. Utilidad común para visores Three.js
+      // ==========================================
+      function createSceneBase(canvas, camPos, target) {
+        const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0x1e2126, 1);
+        renderer.shadowMap.enabled = true;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 100);
+        camera.position.copy(camPos);
+
+        const controls = new THREE.OrbitControls(camera, canvas);
+        controls.target.copy(target);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.06;
+        controls.autoRotate = true;
+        controls.autoRotateSpeed = 1.1;
+
+        const hemi = new THREE.HemisphereLight(0xf6f5f1, 0x3a3f47, 0.95);
+        scene.add(hemi);
+
+        const dir = new THREE.DirectionalLight(0xffffff, 1.1);
+        dir.position.set(4, 7, 5);
+        dir.castShadow = true;
+        scene.add(dir);
+
+        const grid = new THREE.GridHelper(8, 16, 0x5a606a, 0x2f343c);
+        grid.position.y = -0.001;
+        scene.add(grid);
+
+        function resize() {
+          const parent = canvas.parentElement;
+          if (!parent) return;
+          const w = parent.clientWidth || 600;
+          const h = parent.clientHeight || 460;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h, false);
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        return { renderer, scene, camera, controls, resize };
+      }
+
+      // ==========================================
+      // 3. Visor 3D #1: Fuente Laxe F-10A
+      // ==========================================
+      const fuenteCanvas = document.getElementById('fuenteCanvas');
+      const fuenteStatus = document.getElementById('fuenteStatus');
+      const fuenteViewer = createSceneBase(
+        fuenteCanvas,
+        new THREE.Vector3(2.8, 2.0, 3.2),
+        new THREE.Vector3(0, 0.85, 0)
+      );
+
+      const fuenteGroup = new THREE.Group();
+      fuenteViewer.scene.add(fuenteGroup);
+
+      function buildProceduralFountain() {
+        fuenteGroup.clear();
+        const castIronMat = new THREE.MeshStandardMaterial({
+          color: 0x3a4047,
+          roughness: 0.72,
+          metalness: 0.55,
+          vertexColors: true
+        });
+
+        // Base octogonal
+        const baseGeo = new THREE.CylinderGeometry(0.95, 1.08, 0.24, 8);
+        addVertexColorNoise(baseGeo, 0x454c54, 0x111315, 0.22);
+        const baseMesh = new THREE.Mesh(baseGeo, castIronMat);
+        baseMesh.position.y = 0.12;
+        baseMesh.castShadow = true;
+        fuenteGroup.add(baseMesh);
+
+        // Pilón (vaso frontal)
+        const basinGeo = new THREE.BoxGeometry(1.35, 0.62, 0.85);
+        addVertexColorNoise(basinGeo, 0x4e555e, 0x0d0f11, 0.28);
+        const basinMesh = new THREE.Mesh(basinGeo, castIronMat);
+        basinMesh.position.set(0, 0.52, 0.55);
+        basinMesh.castShadow = true;
+        fuenteGroup.add(basinMesh);
+
+        // Columna posterior
+        const colGeo = new THREE.CylinderGeometry(0.24, 0.32, 1.65, 16);
+        addVertexColorNoise(colGeo, 0x565e68, 0x0b0c0e, 0.25);
+        const colMesh = new THREE.Mesh(colGeo, castIronMat);
+        colMesh.position.set(0, 1.05, -0.15);
+        colMesh.castShadow = true;
+        fuenteGroup.add(colMesh);
+
+        // Capitel / remate
+        const capGeo = new THREE.ConeGeometry(0.42, 0.45, 12);
+        const capMat = new THREE.MeshStandardMaterial({ color: 0x58626d, roughness: 0.6, metalness: 0.6 });
+        const capMesh = new THREE.Mesh(capGeo, capMat);
+        capMesh.position.set(0, 2.08, -0.15);
+        fuenteGroup.add(capMesh);
+
+        // Caño de cobre
+        const spoutGeo = new THREE.CylinderGeometry(0.05, 0.06, 0.42, 12);
+        spoutGeo.rotateX(Math.PI / 2.3);
+        const spoutMat = new THREE.MeshStandardMaterial({ color: 0xb4532a, roughness: 0.38, metalness: 0.75 });
+        const spoutMesh = new THREE.Mesh(spoutGeo, spoutMat);
+        spoutMesh.position.set(0, 1.25, 0.22);
+        fuenteGroup.add(spoutMesh);
+      }
+
+      function addVertexColorNoise(geometry, baseHex, shadowHex, shadowProb) {
+        const pos = geometry.attributes.position;
+        const colors = new Float32Array(pos.count * 3);
+        const cBase = new THREE.Color(baseHex);
+        const cShadow = new THREE.Color(shadowHex);
+        for (let i = 0; i < pos.count; i++) {
+          const isZeroShadow = ((i * 17) % 100) / 100 < shadowProb;
+          const col = isZeroShadow ? cShadow : cBase;
+          colors[i * 3] = col.r;
+          colors[i * 3 + 1] = col.g;
+          colors[i * 3 + 2] = col.b;
+        }
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      }
+
+      let currentFuenteMode = 'solid';
+      function applyFuenteMode(mode) {
+        currentFuenteMode = mode;
+        fuenteGroup.traverse((obj) => {
+          if (!obj.isMesh) return;
+          if (mode === 'wireframe') {
+            obj.material.wireframe = true;
+            obj.visible = true;
+          } else {
+            obj.material.wireframe = false;
+            obj.visible = true;
+          }
+        });
+        if (mode === 'points') {
+          if (!fuenteGroup.userData.pointsObj) {
+            const ptsGroup = new THREE.Group();
+            fuenteGroup.children.forEach((child) => {
+              if (!child.isMesh) return;
+              const mat = new THREE.PointsMaterial({ size: 0.04, vertexColors: Boolean(child.geometry.attributes.color), color: 0xd8d4ca });
+              const pts = new THREE.Points(child.geometry, mat);
+              pts.position.copy(child.position);
+              pts.rotation.copy(child.rotation);
+              ptsGroup.add(pts);
+            });
+            fuenteGroup.userData.pointsObj = ptsGroup;
+            fuenteGroup.add(ptsGroup);
+          }
+          fuenteGroup.children.forEach((c) => {
+            if (c === fuenteGroup.userData.pointsObj) c.visible = true;
+            else c.visible = false;
+          });
+        } else {
+          if (fuenteGroup.userData.pointsObj) fuenteGroup.userData.pointsObj.visible = false;
+          fuenteGroup.children.forEach((c) => {
+            if (c !== fuenteGroup.userData.pointsObj) c.visible = true;
+          });
+        }
+      }
+
+      buildProceduralFountain();
+
+      // Controles visor #1
+      document.querySelectorAll('#fuenteModeButtons button[data-mode]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#fuenteModeButtons button[data-mode]').forEach((b) => {
+            b.className = 'px-2.5 py-1 rounded text-xs bg-white/10 text-white hover:bg-white/20';
+          });
+          btn.className = 'px-2.5 py-1 rounded text-xs bg-copper text-white font-medium';
+          applyFuenteMode(btn.dataset.mode);
+        });
+      });
+
+      const fuenteAutoBtn = document.getElementById('fuenteAutoRotate');
+      fuenteAutoBtn.addEventListener('click', () => {
+        fuenteViewer.controls.autoRotate = !fuenteViewer.controls.autoRotate;
+        fuenteAutoBtn.textContent = `Auto-rotar: ${fuenteViewer.controls.autoRotate ? 'ON' : 'OFF'}`;
+      });
+
+      document.getElementById('fuenteResetCam').addEventListener('click', () => {
+        fuenteViewer.camera.position.set(2.8, 2.0, 3.2);
+        fuenteViewer.controls.target.set(0, 0.85, 0);
+        fuenteViewer.controls.update();
+      });
+
+      // Carga local de .OBJ / .PLY
+      const fuenteFileInput = document.getElementById('fuenteFileInput');
+      fuenteFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const text = String(reader.result || '');
+            if (file.name.toLowerCase().endsWith('.obj') && typeof THREE.OBJLoader === 'function') {
+              const loader = new THREE.OBJLoader();
+              const obj = loader.parse(text);
+              const box = new THREE.Box3().setFromObject(obj);
+              const size = box.getSize(new THREE.Vector3());
+              const maxDim = Math.max(size.x, size.y, size.z) || 1;
+              const scale = 2.0 / maxDim;
+              obj.scale.setScalar(scale);
+              const center = box.getCenter(new THREE.Vector3()).multiplyScalar(scale);
+              obj.position.set(-center.x, -box.min.y * scale, -center.z);
+
+              fuenteGroup.clear();
+              delete fuenteGroup.userData.pointsObj;
+              obj.traverse((child) => {
+                if (child.isMesh) {
+                  child.material = new THREE.MeshStandardMaterial({ color: 0x788089, roughness: 0.65, metalness: 0.4 });
+                }
+              });
+              fuenteGroup.add(obj);
+              applyFuenteMode(currentFuenteMode);
+              fuenteStatus.textContent = `Cargado: ${file.name} (normalizado a 2 u)`;
+            } else {
+              fuenteStatus.textContent = `Archivo ${file.name} leído (${(file.size / 1024).toFixed(1)} KB). Usa .OBJ para vista directa.`;
+            }
+          } catch (err) {
+            fuenteStatus.textContent = 'No se pudo parsear el archivo seleccionado.';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // ==========================================
+      // 4. Visor 3D #2: Habitación Reforma (M4)
+      // ==========================================
+      const roomCanvas = document.getElementById('roomCanvas');
+      const roomStatus = document.getElementById('roomStatus');
+      const roomViewer = createSceneBase(
+        roomCanvas,
+        new THREE.Vector3(4.2, 3.1, 4.4),
+        new THREE.Vector3(0, 1.15, 0)
+      );
+
+      const roomGroup = new THREE.Group();
+      roomViewer.scene.add(roomGroup);
+
+      const PROPOSALS = {
+        economica: {
+          title: 'Propuesta Económica',
+          range: '1.800 € – 2.600 € (orientativo)',
+          heightLoss: '4 cm',
+          freeHeight: '246 cm',
+          summary: 'Pintura transpirable, saneamiento puntual de juntas y repaso de carpintería sin trasdosado integral.',
+          insulationThick: 0.04,
+          ceilingDrop: 0.04,
+          furnitureColor: 0x8c6d53
+        },
+        acustica: {
+          title: 'Propuesta Estándar / Acústica',
+          range: '3.900 € – 5.400 € (orientativo)',
+          heightLoss: '14 cm',
+          freeHeight: '236 cm',
+          summary: 'Trasdosado acústico perimetral, lana mineral de alta densidad y falso techo registrable.',
+          insulationThick: 0.14,
+          ceilingDrop: 0.14,
+          furnitureColor: 0x6f5a49
+        },
+        integral: {
+          title: 'Propuesta Integral',
+          range: '6.500 € – 8.900 € (orientativo)',
+          heightLoss: '22 cm',
+          freeHeight: '228 cm',
+          summary: 'Aislamiento térmico/acústico continuo, renovación eléctrica, iluminación LED y mobiliario a medida.',
+          insulationThick: 0.22,
+          ceilingDrop: 0.22,
+          furnitureColor: 0xb4532a
+        }
+      };
+
+      let currentPropKey = 'economica';
+      let showLayers = true;
+
+      function buildRoomModel(propKey) {
+        roomGroup.clear();
+        const p = PROPOSALS[propKey];
+        const W = 2.75;
+        const D = 2.75;
+        const H = 2.50;
+
+        // Suelo (7,56 m²)
+        const floor = new THREE.Mesh(
+          new THREE.BoxGeometry(W, 0.08, D),
+          new THREE.MeshStandardMaterial({ color: 0xc9beae, roughness: 0.8 })
+        );
+        floor.position.y = 0.04;
+        roomGroup.add(floor);
+
+        // Muros perimetrales (abiertos en frente para inspección)
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0xe5e2d9, roughness: 0.85, transparent: true, opacity: 0.55 });
+        const backWall = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.08), wallMat);
+        backWall.position.set(0, H / 2, -D / 2);
+        roomGroup.add(backWall);
+
+        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.08, H, D), wallMat);
+        leftWall.position.set(-W / 2, H / 2, 0);
+        roomGroup.add(leftWall);
+
+        // Capas de aislamiento y trasdosado
+        if (showLayers) {
+          const insMat = new THREE.MeshStandardMaterial({ color: 0xb4532a, roughness: 0.7 });
+          const insBack = new THREE.Mesh(new THREE.BoxGeometry(W - 0.16, H - 0.1, p.insulationThick), insMat);
+          insBack.position.set(0, H / 2, -D / 2 + 0.04 + p.insulationThick / 2);
+          roomGroup.add(insBack);
+
+          const insLeft = new THREE.Mesh(new THREE.BoxGeometry(p.insulationThick, H - 0.1, D - 0.16), insMat);
+          insLeft.position.set(-W / 2 + 0.04 + p.insulationThick / 2, H / 2, 0);
+          roomGroup.add(insLeft);
+
+          const ceiling = new THREE.Mesh(
+            new THREE.BoxGeometry(W, p.ceilingDrop, D),
+            new THREE.MeshStandardMaterial({ color: 0xf6f5f1, roughness: 0.9 })
+          );
+          ceiling.position.set(0, H - p.ceilingDrop / 2, 0);
+          roomGroup.add(ceiling);
+        }
+
+        // Mobiliario esquemático
+        const desk = new THREE.Mesh(
+          new THREE.BoxGeometry(1.15, 0.74, 0.58),
+          new THREE.MeshStandardMaterial({ color: p.furnitureColor, roughness: 0.65 })
+        );
+        desk.position.set(0.45, 0.45, -0.75);
+        roomGroup.add(desk);
+
+        const detailsEl = document.getElementById('propDetails');
+        if (detailsEl) {
+          detailsEl.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif text-xl font-medium">${p.title}</h3>
+              <span class="text-xs font-semibold text-copper">${p.range}</span>
+            </div>
+            <p class="text-sm text-muted leading-relaxed">${p.summary}</p>
+            <p class="text-xs text-ink/80">Pérdida estimada de altura: <strong>${p.heightLoss}</strong> · Altura libre: <strong>${p.freeHeight}</strong></p>
+          `;
+        }
+        roomStatus.textContent = `${p.title} · Altura libre estimada: ${p.freeHeight}`;
+      }
+
+      buildRoomModel(currentPropKey);
+
+      document.querySelectorAll('#proyecto-habitacion [role="tab"]').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('#proyecto-habitacion [role="tab"]').forEach((t) => t.setAttribute('aria-selected', 'false'));
+          tab.setAttribute('aria-selected', 'true');
+          currentPropKey = tab.dataset.prop;
+          buildRoomModel(currentPropKey);
+        });
+      });
+
+      const roomLayersBtn = document.getElementById('roomToggleLayers');
+      roomLayersBtn.addEventListener('click', () => {
+        showLayers = !showLayers;
+        roomLayersBtn.textContent = `Capas: ${showLayers ? 'ON' : 'OFF'}`;
+        buildRoomModel(currentPropKey);
+      });
+
+      const roomAutoBtn = document.getElementById('roomAutoRotate');
+      roomAutoBtn.addEventListener('click', () => {
+        roomViewer.controls.autoRotate = !roomViewer.controls.autoRotate;
+        roomAutoBtn.textContent = `Auto-rotar: ${roomViewer.controls.autoRotate ? 'ON' : 'OFF'}`;
+      });
+
+      document.getElementById('roomResetCam').addEventListener('click', () => {
+        roomViewer.camera.position.set(4.2, 3.1, 4.4);
+        roomViewer.controls.target.set(0, 1.15, 0);
+        roomViewer.controls.update();
+      });
+
+      // ==========================================
+      // 5. Bucle de animación
+      // ==========================================
+      function animate() {
+        requestAnimationFrame(animate);
+        fuenteViewer.controls.update();
+        fuenteViewer.renderer.render(fuenteViewer.scene, fuenteViewer.camera);
+
+        roomViewer.controls.update();
+        roomViewer.renderer.render(roomViewer.scene, roomViewer.camera);
+      }
+      window.addEventListener('load', animate);
+      animate();
+    })();
+  </script>
+</body>
+</html>
