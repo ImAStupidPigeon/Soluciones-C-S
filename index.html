@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solucions C&amp;S | Estudio de Reconstrucción 3D</title>
+  <title>Solucions C&S | Estudio de Reconstrucción 3D</title>
 
   <!-- Favicon SVG inline con el emblema de Solucions C&S -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070d19'/%3E%3Cpath d='M32 10L18 19.5V46h7V25l19-12.5V10z' fill='%231e4d8c'/%3E%3Cpath d='M36 27h7v23h-7z' fill='%231e4d8c'/%3E%3Cpath d='M13 36a20 20 0 0 0 38 11.5l-4.2-2.4A15.2 15.2 0 0 1 17.8 36z' fill='%23c59b38'/%3E%3C/svg%3E" />
@@ -46,13 +46,15 @@
       overflow-x: hidden;
     }
 
+    /* Sutil fondo de cuadrícula tecnológica */
     .bg-grid {
       background-size: 40px 40px;
-      background-image:
+      background-image: 
         linear-gradient(to right, rgba(34, 211, 238, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
     }
 
+    /* Estilo del canvas 3D */
     #viewer-canvas {
       display: block;
       width: 100%;
@@ -60,6 +62,7 @@
       outline: none;
     }
 
+    /* Efecto cristal */
     .glass {
       background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(12px);
@@ -74,10 +77,13 @@
   <header class="sticky top-0 z-40 glass border-b border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
       <a href="#" class="flex items-center gap-3 group">
+        <!-- Logotipo oficial SVG de Solucions C&S (emblema arquitectónico + arco dorado) -->
         <div class="w-10 h-10 rounded-xl bg-slate-900/95 border border-[#c59b38]/40 flex items-center justify-center shadow-lg shadow-[#0f2c52]/40 p-1">
           <svg class="w-full h-full" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblema Solucions C&S">
+            <!-- Arco dorado exterior -->
             <path d="M22 68C16 44 29 19 53 12C45 19 41 28 41 37" stroke="#c59b38" stroke-width="3.2" stroke-linecap="round" opacity="0.65" />
             <path d="M84 16C101 32 105 59 93 80C82 99 58 106 37 99L42 93C59 99 78 93 87 77C97 59 93 36 80 22L84 16Z" fill="#c59b38" />
+            <!-- Volúmenes arquitectónicos azul corporativo -->
             <path d="M40 31L74 9V22L53 36V51L63 58V86H40V31Z" fill="#1d4ed8" />
             <path d="M68 38H80V92H68V38Z" fill="#2563eb" />
           </svg>
@@ -106,9 +112,11 @@
   <main>
     <!-- Sección Hero -->
     <section class="relative pt-14 pb-10 sm:pt-20 sm:pb-14 overflow-hidden">
+      <!-- Resplandor decorativo -->
       <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[42rem] h-[22rem] bg-[#0f2c52]/45 blur-[120px] rounded-full"></div>
 
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
+        <!-- Tarjeta de marca en el Hero -->
         <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-900/90 border border-[#c59b38]/35 text-slate-200 text-xs sm:text-sm font-medium mb-6 shadow-lg">
           <svg class="w-6 h-6 shrink-0" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M84 16C101 32 105 59 93 80C82 99 58 106 37 99L42 93C59 99 78 93 87 77C97 59 93 36 80 22L84 16Z" fill="#c59b38" />
@@ -123,10 +131,11 @@
         </h1>
 
         <p class="mt-5 text-slate-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Visualización interactiva en tiempo real de los modelos tridimensionales obtenidos mediante fotogrametría:
+          Visualización interactiva en tiempo real de los modelos tridimensionales obtenidos mediante fotogrametría: 
           <strong class="text-slate-200">Modelo Fuente</strong> y <strong class="text-slate-200">Modelo Habitación</strong>.
         </p>
 
+        <!-- Insignias de los autores -->
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
           <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass text-sm text-slate-200">
             <span class="w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold text-xs">AS</span>
@@ -143,9 +152,10 @@
     <!-- Sección del Visor 3D Interactivo -->
     <section id="visor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
       <div class="glass rounded-3xl overflow-hidden shadow-2xl shadow-black/50 border border-slate-800/90">
-
+        
         <!-- Barra superior: Selector de Modelos -->
         <div class="p-4 sm:p-5 border-b border-slate-800/80 flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-slate-900/60">
+          <!-- Pestañas de modelos -->
           <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Selector de modelo 3D">
             <button id="tab-fuente" onclick="selectModel('fuente')" class="px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20">
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -161,6 +171,7 @@
             </button>
           </div>
 
+          <!-- Botón para cargar archivos locales (.obj/.mtl) -->
           <div class="flex flex-wrap items-center gap-2">
             <input type="file" id="local-file-input" accept=".obj,.mtl,.jpg,.jpeg,.png" multiple class="hidden" onchange="handleLocalFiles(event)" />
             <button onclick="document.getElementById('local-file-input').click()" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-medium transition-all flex items-center gap-2">
@@ -176,11 +187,13 @@
         <div id="viewer-container" class="relative w-full h-[55vh] sm:h-[62vh] min-h-[380px] max-h-[680px] bg-slate-950 select-none">
           <canvas id="viewer-canvas"></canvas>
 
+          <!-- Overlay de carga -->
           <div id="loading-overlay" class="absolute inset-0 bg-slate-950/85 backdrop-blur-sm flex flex-col items-center justify-center z-20 transition-opacity duration-300 opacity-0 pointer-events-none">
             <div class="w-12 h-12 rounded-full border-4 border-slate-800 border-t-cyan-400 animate-spin mb-4"></div>
             <p id="loading-text" class="text-sm font-medium text-cyan-300">Cargando modelo 3D...</p>
           </div>
 
+          <!-- Aviso discreto de estado / placeholder -->
           <div id="status-banner" class="absolute top-3 left-3 right-3 sm:right-auto sm:max-w-md z-10 glass rounded-2xl px-4 py-2.5 text-xs text-slate-300 flex items-start gap-2.5 border border-amber-500/30 hidden">
             <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
@@ -188,6 +201,7 @@
             <span id="status-text">Mostrando vista previa geométrica de demostración.</span>
           </div>
 
+          <!-- Ayuda rápida de navegación -->
           <div class="hidden sm:flex absolute bottom-3 left-3 z-10 items-center gap-3 px-3 py-1.5 rounded-xl bg-slate-900/70 border border-slate-800/80 text-[11px] text-slate-400 backdrop-blur-sm">
             <span><strong class="text-slate-200">Click izq:</strong> Rotar</span>
             <span class="text-slate-700">|</span>
@@ -196,6 +210,7 @@
             <span><strong class="text-slate-200">Click der:</strong> Desplazar</span>
           </div>
 
+          <!-- Etiqueta del modelo activo -->
           <div class="hidden sm:flex absolute top-3 right-3 z-10 items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/75 border border-slate-800/80 text-xs text-slate-200 backdrop-blur-sm">
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
             <span id="active-model-badge">Modelo Fuente</span>
@@ -205,28 +220,51 @@
         <!-- Barra inferior: Controles del visor -->
         <div class="p-3 sm:p-4 border-t border-slate-800/80 bg-slate-900/70 flex flex-wrap items-center justify-center sm:justify-between gap-2">
           <div class="flex flex-wrap items-center justify-center gap-2">
+            <!-- Auto-rotación -->
             <button id="btn-autorotate" onclick="toggleAutoRotate()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
               Auto-rotar
             </button>
+
+            <!-- Wireframe -->
             <button id="btn-wireframe" onclick="toggleWireframe()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-white transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+              </svg>
               Malla
             </button>
+
+            <!-- Iluminación / Fondo -->
             <button id="btn-theme" onclick="cycleLighting()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-white transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+              </svg>
               <span id="lighting-label">Estudio Oscuro</span>
             </button>
+
+            <!-- Restablecer cámara -->
             <button onclick="resetCamera()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-white transition-all flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+              </svg>
               Restablecer
             </button>
           </div>
 
+          <!-- Pantalla completa -->
           <button onclick="toggleFullscreen()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-white transition-all flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+            </svg>
             Pantalla completa
           </button>
         </div>
       </div>
     </section>
 
-    <!-- Sección Ficha Técnica -->
+    <!-- Sección Ficha Técnica y Comparativa -->
     <section id="ficha-tecnica" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-800/70">
       <div class="text-center max-w-2xl mx-auto mb-12">
         <span class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Datos del Proyecto</span>
@@ -237,6 +275,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <!-- Tarjeta: Modelo Fuente -->
         <article class="glass rounded-3xl p-6 sm:p-8 border border-slate-800 hover:border-cyan-500/40 transition-colors">
           <div class="flex items-start justify-between gap-4 mb-6">
             <div>
@@ -270,6 +309,7 @@
           </dl>
         </article>
 
+        <!-- Tarjeta: Modelo Habitación -->
         <article class="glass rounded-3xl p-6 sm:p-8 border border-slate-800 hover:border-emerald-500/40 transition-colors">
           <div class="flex items-start justify-between gap-4 mb-6">
             <div>
@@ -335,20 +375,10 @@
           <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center font-display font-bold mb-4">04</div>
           <h3 class="font-display font-semibold text-white text-lg mb-2">Malla y Texturizado</h3>
           <p class="text-slate-400 text-sm leading-relaxed">Triangulación de la superficie poligonal, mapeado UV y proyección de texturas en formato OBJ/MTL para web.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección Despliegue en GitHub Pages -->
-    <section id="despliegue" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 border-t border-slate-800/70">
-      <div class="glass rounded-3xl p-6 sm:p-8 border border-slate-800">
-        <span class="text-[#c59b38] font-semibold text-xs uppercase tracking-widest">Publicación</span>
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2 mb-4">Estructura para GitHub Pages</h2>
-        <div class="bg-slate-950 rounded-2xl p-4 sm:p-5 border border-slate-800 font-mono text-xs sm:text-sm text-cyan-300 overflow-x-auto leading-relaxed">
+          <div class="bg-slate-950 rounded-2xl p-4 sm:p-5 border border-slate-800 font-mono text-xs sm:text-sm text-cyan-300 overflow-x-auto leading-relaxed">
           <div>📁 tu-repositorio/</div>
-          <div class="pl-5">├── 📄 <span class="text-white">index.html</span> <span class="text-slate-500">(en la raíz de main)</span></div>
-          <div class="pl-5">├── 📄 <span class="text-slate-300">.nojekyll</span></div>
-          <div class="pl-5">├── 🖼️ <span class="text-[#c59b38]">assets/logo-solucions-cs.png</span> <span class="text-slate-500">(opcional)</span></div>
+          <div class="pl-5">├── 📄 <span class="text-white">index.html</span> <span class="text-slate-500">(este archivo)</span></div>
+          <div class="pl-5">├── 🖼️ <span class="text-[#c59b38]">assets/logo-solucions-cs.png</span> <span class="text-slate-500">(opcional, si usas PNG)</span></div>
           <div class="pl-5">└── 📁 <span class="text-emerald-300">models/</span></div>
           <div class="pl-11">├── 📄 ModelFuente.obj</div>
           <div class="pl-11">├── 📄 ModelFuente.mtl</div>
@@ -381,6 +411,7 @@
 
   <!-- Lógica del Visor 3D Interactivo -->
   <script>
+    // Configuración de los dos modelos esperados en el repositorio
     const MODELS_CONFIG = {
       fuente: {
         name: 'Modelo Fuente',
@@ -396,12 +427,14 @@
       }
     };
 
+    // Modos de iluminación y fondo
     const LIGHTING_THEMES = [
       { label: 'Estudio Oscuro', bg: 0x070b14, ambient: 0.7, key: 1.15, rim: 0.65, grid: true },
       { label: 'Estudio Claro', bg: 0xe2e8f0, ambient: 0.9, key: 1.0, rim: 0.4, grid: true },
       { label: 'Contraste Alto', bg: 0x020617, ambient: 0.4, key: 1.5, rim: 0.9, grid: false }
     ];
 
+    // Variables globales de Three.js
     let scene, camera, renderer, controls, gridHelper;
     let ambientLight, keyLight, fillLight, rimLight;
     let currentGroup = null;
@@ -410,6 +443,7 @@
     let isWireframe = false;
     let currentThemeIdx = 0;
 
+    // Elementos del DOM
     const canvas = document.getElementById('viewer-canvas');
     const container = document.getElementById('viewer-container');
     const loadingOverlay = document.getElementById('loading-overlay');
@@ -418,6 +452,7 @@
     const statusText = document.getElementById('status-text');
     const activeBadge = document.getElementById('active-model-badge');
 
+    // Inicialización cuando carga la ventana
     window.addEventListener('load', () => {
       initViewer();
       selectModel('fuente');
@@ -439,6 +474,7 @@
       renderer.setSize(width, height, false);
       renderer.outputEncoding = THREE.sRGBEncoding;
 
+      // Controles de órbita suaves
       controls = new THREE.OrbitControls(camera, renderer.domElement);
       controls.enableDamping = true;
       controls.dampingFactor = 0.06;
@@ -447,6 +483,7 @@
       controls.minDistance = 0.8;
       controls.maxDistance = 40;
 
+      // Iluminación de estudio
       ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
       scene.add(ambientLight);
 
@@ -462,11 +499,13 @@
       rimLight.position.set(0, 6, -8);
       scene.add(rimLight);
 
+      // Cuadrícula de referencia
       gridHelper = new THREE.GridHelper(12, 24, 0x22d3ee, 0x1e293b);
       gridHelper.material.opacity = 0.35;
       gridHelper.material.transparent = true;
       scene.add(gridHelper);
 
+      // Adaptación responsive al redimensionar
       window.addEventListener('resize', onWindowResize);
     }
 
@@ -485,6 +524,7 @@
       if (renderer && scene && camera) renderer.render(scene, camera);
     }
 
+    // Mostrar/ocultar overlay de carga
     function setLoading(visible, text = 'Cargando modelo 3D...') {
       loadingText.textContent = text;
       if (visible) {
@@ -503,105 +543,68 @@
       statusBanner.classList.add('hidden');
     }
 
-    function updateTabs(key) {
-      const tabFuente = document.getElementById('tab-fuente');
-      const tabHab = document.getElementById('tab-habitacion');
-      const activeClasses = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20';
-      const inactiveClasses = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 hover:text-white border border-slate-700/70';
-
-      tabFuente.className = key === 'fuente' ? activeClasses : inactiveClasses;
-      tabHab.className = key === 'habitacion' ? activeClasses : inactiveClasses;
-      activeBadge.textContent = MODELS_CONFIG[key].name;
+    // Limpiar modelo anterior de la escena
+    function clearCurrentModel() {
+      if (!currentGroup) return;
+      scene.remove(currentGroup);
+      currentGroup.traverse((child) => {
+        if (child.isMesh) {
+          if (child.geometry) child.geometry.dispose();
+          if (child.material) {
+            const mats = Array.isArray(child.material) ? child.material : [child.material];
+            mats.forEach((m) => m.dispose());
+          }
+        }
+      });
+      currentGroup = null;
     }
 
-    function setCurrentObject(object) {
-      if (currentGroup) {
-        scene.remove(currentGroup);
-      }
+    // Centrar y escalar automáticamente cualquier objeto cargado
+    function normalizeAndAddObject(object) {
+      clearCurrentModel();
 
       const box = new THREE.Box3().setFromObject(object);
       const size = box.getSize(new THREE.Vector3());
       const center = box.getCenter(new THREE.Vector3());
       const maxDim = Math.max(size.x, size.y, size.z) || 1;
-      const scale = 3.6 / maxDim;
+      const targetScale = 3.2 / maxDim;
 
-      object.scale.setScalar(scale);
-      object.position.sub(center.multiplyScalar(scale));
-      object.position.y += (size.y * scale) * 0.5;
+      object.scale.setScalar(targetScale);
+      object.position.sub(center.multiplyScalar(targetScale));
 
-      object.traverse((child) => {
-        if (child.isMesh) {
-          child.castShadow = true;
-          child.receiveShadow = true;
-          if (Array.isArray(child.material)) {
-            child.material.forEach((m) => { m.wireframe = isWireframe; });
-          } else if (child.material) {
-            child.material.wireframe = isWireframe;
-          }
-        }
-      });
+      // Apoyar la base sobre la cuadrícula (y = 0)
+      const scaledBox = new THREE.Box3().setFromObject(object);
+      object.position.y -= scaledBox.min.y;
+
+      applyWireframeToObject(object, isWireframe);
 
       currentGroup = object;
       scene.add(currentGroup);
       resetCamera();
     }
 
-    function createPlaceholderModel(key) {
-      const group = new THREE.Group();
-
-      if (key === 'fuente') {
-        const stoneMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.78, metalness: 0.08 });
-        const accentMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.2 });
-
-        const base = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.9, 0.35, 32), stoneMat);
-        base.position.y = 0.175;
-        group.add(base);
-
-        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.2, 0.65, 32), stoneMat);
-        bowl.position.y = 0.65;
-        group.add(bowl);
-
-        const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 1.4, 24), stoneMat);
-        pillar.position.y = 1.5;
-        group.add(pillar);
-
-        const topBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.45, 0.38, 28), accentMat);
-        topBowl.position.y = 2.25;
-        group.add(topBowl);
-      } else {
-        const wallMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, side: THREE.DoubleSide });
-        const floorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.7 });
-        const bedMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.6 });
-
-        const floor = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.12, 3.2), floorMat);
-        floor.position.y = 0.06;
-        group.add(floor);
-
-        const backWall = new THREE.Mesh(new THREE.BoxGeometry(3.8, 2.0, 0.12), wallMat);
-        backWall.position.set(0, 1.06, -1.54);
-        group.add(backWall);
-
-        const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.0, 3.2), wallMat);
-        leftWall.position.set(-1.84, 1.06, 0);
-        group.add(leftWall);
-
-        const bed = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.45, 2.1), bedMat);
-        bed.position.set(0.45, 0.34, -0.2);
-        group.add(bed);
-      }
-
-      return group;
-    }
-
+    // Seleccionar entre Modelo Fuente y Modelo Habitación
     function selectModel(key) {
       currentModelKey = key;
-      updateTabs(key);
-      setLoading(true, `Cargando ${MODELS_CONFIG[key].name}...`);
+      const cfg = MODELS_CONFIG[key];
+      activeBadge.textContent = cfg.name;
+
+      // Actualizar estilo de pestañas
+      const tabFuente = document.getElementById('tab-fuente');
+      const tabHabitacion = document.getElementById('tab-habitacion');
+      if (key === 'fuente') {
+        tabFuente.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-cyan-500 text-slate-950 shadow-lg shadow-cyan-500/20';
+        tabHabitacion.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 hover:text-white border border-slate-700/70';
+      } else {
+        tabHabitacion.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20';
+        tabFuente.className = 'px-4 py-2.5 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 bg-slate-800/80 text-slate-300 hover:bg-slate-700/80 hover:text-white border border-slate-700/70';
+      }
+
+      setLoading(true, `Intentando cargar ${cfg.name}...`);
       hideStatus();
 
-      const cfg = MODELS_CONFIG[key];
+      // Intentar cargar MTL + OBJ desde ./models/
       const mtlLoader = new THREE.MTLLoader();
-
       mtlLoader.load(
         cfg.mtlPath,
         (materials) => {
@@ -610,105 +613,265 @@
           objLoader.setMaterials(materials);
           objLoader.load(
             cfg.objPath,
-            (object) => {
-              setCurrentObject(object);
+            (obj) => {
+              normalizeAndAddObject(obj);
               setLoading(false);
             },
             undefined,
             () => {
-              setCurrentObject(createPlaceholderModel(key));
-              showStatus(`No se encontró ${cfg.objPath}. Mostrando vista previa geométrica.`);
-              setLoading(false);
+              loadFallbackPlaceholder(key, cfg.objPath);
             }
           );
         },
         undefined,
         () => {
+          // Si falla el MTL, intentar OBJ solo
           const objLoader = new THREE.OBJLoader();
           objLoader.load(
             cfg.objPath,
-            (object) => {
-              setCurrentObject(object);
-              showStatus(`Cargado ${cfg.objPath} sin archivo .MTL asociado.`);
+            (obj) => {
+              obj.traverse((child) => {
+                if (child.isMesh) {
+                  child.material = new THREE.MeshStandardMaterial({
+                    color: 0xcbd5e1,
+                    roughness: 0.6,
+                    metalness: 0.1
+                  });
+                }
+              });
+              normalizeAndAddObject(obj);
               setLoading(false);
             },
             undefined,
             () => {
-              setCurrentObject(createPlaceholderModel(key));
-              showStatus(`Aún no hay archivos en ./models/ para ${cfg.name}. Mostrando demostración.`);
-              setLoading(false);
+              loadFallbackPlaceholder(key, cfg.objPath);
             }
           );
         }
       );
     }
 
+    // Mostrar modelo geométrico de demostración si no se encuentran los archivos
+    function loadFallbackPlaceholder(key, expectedPath) {
+      const placeholder = key === 'fuente' ? createFountainPlaceholder() : createRoomPlaceholder();
+      normalizeAndAddObject(placeholder);
+      setLoading(false);
+      showStatus(`Vista previa de demostración. Sube tus archivos a "${expectedPath}" o usa "Cargar .OBJ / .MTL local".`);
+    }
+
+    // Placeholder 1: Fuente estilizada
+    function createFountainPlaceholder() {
+      const group = new THREE.Group();
+      const stoneMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.72, metalness: 0.08 });
+      const darkStoneMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.8, metalness: 0.1 });
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: 0x06b6d4,
+        roughness: 0.15,
+        metalness: 0.25,
+        transparent: true,
+        opacity: 0.78
+      });
+
+      // Base octogonal
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(1.75, 1.9, 0.26, 8), darkStoneMat);
+      base.position.y = 0.13;
+      group.add(base);
+
+      // Pila inferior (borde exterior)
+      const rimPoints = [
+        new THREE.Vector2(1.1, 0.25),
+        new THREE.Vector2(1.65, 0.25),
+        new THREE.Vector2(1.72, 0.78),
+        new THREE.Vector2(1.52, 0.82),
+        new THREE.Vector2(1.42, 0.42),
+        new THREE.Vector2(0.0, 0.42)
+      ];
+      const basin = new THREE.Mesh(new THREE.LatheGeometry(rimPoints, 24), stoneMat);
+      group.add(basin);
+
+      // Agua inferior
+      const waterLow = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.08, 24), waterMat);
+      waterLow.position.y = 0.66;
+      group.add(waterLow);
+
+      // Pedestal central
+      const pillar = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.42, 1.15, 16), darkStoneMat);
+      pillar.position.y = 0.95;
+      group.add(pillar);
+
+      // Plato superior
+      const topBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.35, 0.28, 20), stoneMat);
+      topBowl.position.y = 1.58;
+      group.add(topBowl);
+
+      const waterTop = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.76, 0.06, 20), waterMat);
+      waterTop.position.y = 1.71;
+      group.add(waterTop);
+
+      // Surtidor superior
+      const finial = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.55, 12), stoneMat);
+      finial.position.y = 2.0;
+      group.add(finial);
+
+      return group;
+    }
+
+    // Placeholder 2: Habitación en corte isométrico
+    function createRoomPlaceholder() {
+      const group = new THREE.Group();
+      const floorMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85 });
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.9 });
+      const accentMat = new THREE.MeshStandardMaterial({ color: 0x10b981, roughness: 0.55 });
+      const woodMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.65 });
+      const screenMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.4 });
+
+      // Suelo
+      const floor = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.16, 3.2), floorMat);
+      floor.position.y = 0.08;
+      group.add(floor);
+
+      // Pared trasera
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(3.6, 2.2, 0.16), wallMat);
+      backWall.position.set(0, 1.18, -1.52);
+      group.add(backWall);
+
+      // Pared lateral izquierda
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.2, 3.2), wallMat);
+      leftWall.position.set(-1.72, 1.18, 0);
+      group.add(leftWall);
+
+      // Ventana iluminada en pared izquierda
+      const windowMesh = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.95, 1.15), screenMat);
+      windowMesh.position.set(-1.63, 1.35, -0.2);
+      group.add(windowMesh);
+
+      // Cama
+      const bedFrame = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.35, 2.0), woodMat);
+      bedFrame.position.set(-0.78, 0.33, 0.25);
+      group.add(bedFrame);
+
+      const mattress = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.18, 1.85), accentMat);
+      mattress.position.set(-0.78, 0.58, 0.25);
+      group.add(mattress);
+
+      const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.14, 0.38), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
+      pillow.position.set(-0.78, 0.72, -0.45);
+      group.add(pillow);
+
+      // Escritorio
+      const desk = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.1, 0.65), woodMat);
+      desk.position.set(0.85, 0.85, -1.05);
+      group.add(desk);
+
+      const leg1 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.7, 0.55), floorMat);
+      leg1.position.set(0.25, 0.5, -1.05);
+      group.add(leg1);
+
+      const leg2 = leg1.clone();
+      leg2.position.x = 1.45;
+      group.add(leg2);
+
+      // Monitor sobre escritorio
+      const monitor = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.4, 0.05), screenMat);
+      monitor.position.set(0.85, 1.2, -1.2);
+      group.add(monitor);
+
+      return group;
+    }
+
+    // Carga de archivos locales (.obj y opcionalmente .mtl) desde el ordenador
     function handleLocalFiles(event) {
       const files = Array.from(event.target.files || []);
-      if (!files.length) return;
+      if (files.length === 0) return;
 
       const objFile = files.find((f) => f.name.toLowerCase().endsWith('.obj'));
       const mtlFile = files.find((f) => f.name.toLowerCase().endsWith('.mtl'));
 
       if (!objFile) {
-        showStatus('Selecciona al menos un archivo .OBJ para previsualizarlo.');
+        showStatus('Por favor, selecciona al menos un archivo .obj.');
         return;
       }
 
-      setLoading(true, `Cargando ${objFile.name}...`);
+      setLoading(true, `Cargando archivo local: ${objFile.name}...`);
       hideStatus();
 
-      const objReader = new FileReader();
-      objReader.onload = (e) => {
-        const objText = e.target.result;
+      const objURL = URL.createObjectURL(objFile);
+      const loadObj = (materials) => {
         const objLoader = new THREE.OBJLoader();
-
-        const loadObj = (materials) => {
-          if (materials) objLoader.setMaterials(materials);
-          const object = objLoader.parse(objText);
-          setCurrentObject(object);
-          showStatus(`Vista previa local cargada: ${objFile.name}`);
-          setLoading(false);
-        };
-
-        if (mtlFile) {
-          const mtlReader = new FileReader();
-          mtlReader.onload = (me) => {
-            const mtlLoader = new THREE.MTLLoader();
-            const materials = mtlLoader.parse(me.target.result, '');
-            materials.preload();
-            loadObj(materials);
-          };
-          mtlReader.readAsText(mtlFile);
-        } else {
-          loadObj(null);
-        }
+        if (materials) objLoader.setMaterials(materials);
+        objLoader.load(
+          objURL,
+          (obj) => {
+            if (!materials) {
+              obj.traverse((child) => {
+                if (child.isMesh) {
+                  child.material = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.6 });
+                }
+              });
+            }
+            normalizeAndAddObject(obj);
+            activeBadge.textContent = objFile.name;
+            setLoading(false);
+            URL.revokeObjectURL(objURL);
+          },
+          undefined,
+          () => {
+            setLoading(false);
+            showStatus('No se pudo leer el archivo .obj seleccionado.');
+            URL.revokeObjectURL(objURL);
+          }
+        );
       };
-      objReader.readAsText(objFile);
+
+      if (mtlFile) {
+        const mtlURL = URL.createObjectURL(mtlFile);
+        const mtlLoader = new THREE.MTLLoader();
+        mtlLoader.load(
+          mtlURL,
+          (materials) => {
+            materials.preload();
+            URL.revokeObjectURL(mtlURL);
+            loadObj(materials);
+          },
+          undefined,
+          () => {
+            URL.revokeObjectURL(mtlURL);
+            loadObj(null);
+          }
+        );
+      } else {
+        loadObj(null);
+      }
+
+      // Resetear input para permitir recargar el mismo archivo
+      event.target.value = '';
     }
 
+    // Controles del visor
     function toggleAutoRotate() {
       isAutoRotate = !isAutoRotate;
-      controls.autoRotate = isAutoRotate;
+      if (controls) controls.autoRotate = isAutoRotate;
       const btn = document.getElementById('btn-autorotate');
       btn.className = isAutoRotate
         ? 'px-3.5 py-2 rounded-xl text-xs font-medium bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 hover:bg-cyan-500/30 transition-all flex items-center gap-1.5'
         : 'px-3.5 py-2 rounded-xl text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 hover:text-white transition-all flex items-center gap-1.5';
     }
 
+    function applyWireframeToObject(obj, enabled) {
+      if (!obj) return;
+      obj.traverse((child) => {
+        if (child.isMesh && child.material) {
+          const mats = Array.isArray(child.material) ? child.material : [child.material];
+          mats.forEach((m) => {
+            m.wireframe = enabled;
+          });
+        }
+      });
+    }
+
     function toggleWireframe() {
       isWireframe = !isWireframe;
-      if (currentGroup) {
-        currentGroup.traverse((child) => {
-          if (child.isMesh && child.material) {
-            if (Array.isArray(child.material)) {
-              child.material.forEach((m) => { m.wireframe = isWireframe; });
-            } else {
-              child.material.wireframe = isWireframe;
-            }
-          }
-        });
-      }
+      applyWireframeToObject(currentGroup, isWireframe);
       const btn = document.getElementById('btn-wireframe');
       btn.className = isWireframe
         ? 'px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30 transition-all flex items-center gap-1.5'
@@ -717,26 +880,28 @@
 
     function cycleLighting() {
       currentThemeIdx = (currentThemeIdx + 1) % LIGHTING_THEMES.length;
-      const theme = LIGHTING_THEMES[currentThemeIdx];
-      scene.background = new THREE.Color(theme.bg);
-      ambientLight.intensity = theme.ambient;
-      keyLight.intensity = theme.key;
-      rimLight.intensity = theme.rim;
-      gridHelper.visible = theme.grid;
-      document.getElementById('lighting-label').textContent = theme.label;
+      const t = LIGHTING_THEMES[currentThemeIdx];
+      scene.background = new THREE.Color(t.bg);
+      ambientLight.intensity = t.ambient;
+      keyLight.intensity = t.key;
+      rimLight.intensity = t.rim;
+      gridHelper.visible = t.grid;
+      document.getElementById('lighting-label').textContent = t.label;
     }
 
     function resetCamera() {
       camera.position.set(4.5, 3.2, 5.2);
-      controls.target.set(0, 1.0, 0);
-      controls.update();
+      if (controls) {
+        controls.target.set(0, 1.0, 0);
+        controls.update();
+      }
     }
 
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
-        container.requestFullscreen?.().catch(() => {});
+        container.requestFullscreen().catch(() => {});
       } else {
-        document.exitFullscreen?.().catch(() => {});
+        document.exitFullscreen().catch(() => {});
       }
     }
   </script>
